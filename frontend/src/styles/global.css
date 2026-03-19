@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Core palette — crisp white system with steel-blue accent */
+  --bg:           #F4F6F9;
+  --bg-card:      #FFFFFF;
+  --bg-hover:     #EAECF2;
+  --border:       #D5DAE5;
+  --border-hover: #A8B3C8;
+
+  /* TEXT — all bumped up significantly for legibility */
+  --ink:          #0A0D14;   /* near-black headings */
+  --ink-2:        #2C3547;   /* dark body text */
+  --ink-3:        #4A5568;   /* secondary labels — was 7A8796, now much darker */
+  --ink-4:        #6B7A94;   /* captions/metadata — was B0BAC6, now darker */
+
+  --accent:       #1A56DB;
+  --accent-soft:  rgba(26,86,219,0.08);
+  --accent-glow:  rgba(26,86,219,0.18);
+
+  /* Risk colours */
+  --low:          #059669;
+  --low-bg:       rgba(5,150,105,0.07);
+  --medium:       #C05A00;   /* darker amber for better contrast on white */
+  --medium-bg:    rgba(192,90,0,0.07);
+  --high:         #C41E1E;   /* slightly darker red */
+  --high-bg:      rgba(196,30,30,0.07);
+  --critical:     #6D28D9;
+  --critical-bg:  rgba(109,40,217,0.09);
+
+  /* Protocol chart colours */
+  --c1: #1A56DB;
+  --c2: #0891B2;
+  --c3: #059669;
+  --c4: #C05A00;
+  --c5: #C41E1E;
+  --c6: #6D28D9;
+
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-ui:      'DM Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --radius-sm:  6px;
+  --radius:     10px;
+  --radius-lg:  16px;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow:     0 4px 16px rgba(0,0,0,0.09), 0 1px 4px rgba(0,0,0,0.05);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.05);
+  --shadow-accent: 0 8px 30px rgba(26,86,219,0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  cursor: none;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+.animate-fade-up  { animation: fadeUp  0.5s ease both; }
+.animate-fade-in  { animation: fadeIn  0.4s ease both; }
