@@ -176,17 +176,17 @@ public class AnalysisController {
     }
 
     private void scheduleCleanup(String analysisId, long delayMs) {
-        Thread.ofVirtual().start(() -> {
-            try {
-                Thread.sleep(delayMs);
-                sessions.remove(analysisId);
-                fileStorage.cleanup(analysisId);
-                log.info("[{}] Session cleaned up", analysisId);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        });
-    }
+    new Thread(() -> {
+        try {
+            Thread.sleep(delayMs);
+            sessions.remove(analysisId);
+            fileStorage.cleanup(analysisId);
+            log.info("[{}] Session cleaned up", analysisId);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }).start();
+}
 
     // -------------------------------------------------------------------------
     // Session container
